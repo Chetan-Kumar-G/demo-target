@@ -1,6 +1,5 @@
 import { parseCsv } from './csv.js';
 import { normaliseIsbn, isIsbn13 } from './isbn.js';
-import { titleKey } from './catalogue.js';
 
 /** Turns a supplier file into books and a list of rejected rows. */
 export function importBooks(text) {
