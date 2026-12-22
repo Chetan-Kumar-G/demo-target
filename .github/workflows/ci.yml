@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'nightguard/manual/**']
   pull_request:
 permissions:
   contents: read
@@ -24,3 +24,5 @@ jobs:
       # Automatic Analysis must be off in the SonarQube Cloud project, or this step fails.
       - uses: SonarSource/sonarqube-scan-action@v9
         if: env.SONAR_TOKEN != ''
+        with:
+          args: ${{ github.event_name == 'push' && format('-Dsonar.branch.name={0}', github.ref_name) || '' }}
